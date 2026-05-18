@@ -1,0 +1,42 @@
+# Global Reconciliation Settings
+
+# Data paths
+paths:
+  raw_data: "data/raw"
+  master_data: "data/master"
+  processed_data: "data/processed"
+  reports_data: "data/reports"
+  logs: "logs"
+
+# Reconciliation tolerances
+tolerances:
+  # Number of days to allow between matching transactions
+  date_tolerance_days: 2
+  
+  # Percentage tolerance for amount matching (0.01 = 1%)
+  amount_tolerance_pct: 0.01
+  
+  # Fuzzy match threshold for descriptions (0-100)
+  description_threshold: 80
+
+# Matching rules
+matching:
+  # Minimum confidence level to include a transaction (0.0 - 1.0)
+  min_confidence: 0.85
+
+# Output settings
+output:
+  # Report filename format: use {date} for ISO date, {timestamp} for full timestamp
+  report_filename: "reconciliation_{date}.xlsx"
+  
+  # Include flagged duplicates in report
+  include_duplicates_sheet: true
+  
+  # Include exception rows
+  include_exceptions_sheet: true
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/run.log"

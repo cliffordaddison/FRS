@@ -1,0 +1,202 @@
+# Universal Heading Extraction Configuration
+# The system learns the schema dynamically from the master ledger.
+# If fallback headings are needed, it uses the generic configurations below.
+
+# Generic/Default headings for universal transactions
+default_headings:
+  - Date
+  - Description
+  - Debit
+  - Credit
+  - Balance
+
+# Fuzzy matching threshold (0-100)
+# Higher = stricter matching. 80-85 is a safe starting point.
+fuzzy_threshold: 85
+
+# Per-source overrides based on file type / name patterns
+# These provide specialized templates for different institutional ledgers
+per_source:
+  institution_ledger:
+    headings:
+      - Posting Date
+      - Transaction Details
+      - Allocation Amount
+      - Disbursement Amount
+      - Cumulative Balance
+    threshold: 80
+
+  funding_allocation:
+    headings:
+      - Release Date
+      - Grant Reference
+      - Funding Amount
+      - Transfer Type
+    threshold: 85
+
+  operational_report:
+    headings:
+      - Transaction Date
+      - Expense Category
+      - Payment Value
+      - Reference Code
+    threshold: 80
+
+# -------------------------------------------------------------
+# Statement Mode Naming Contract (Comment 2 & Comment 4)
+# Configures canonical statement sections, aliases, and line-item headings.
+# -------------------------------------------------------------
+statement_mode:
+  # Supported canonical statement sections and their fuzzy text aliases
+  sections:
+    financial_position:
+      - CONSOLIDATED STATEMENT OF FINANCIAL POSITION
+      - COMBINED STATEMENT OF FINANCIAL POSITION
+      - STATEMENT OF FINANCIAL POSITION
+      - BALANCE SHEET
+      - CONSOLIDATED BALANCE SHEET
+      - STATEMENT OF FINANCIAL CONDITION
+      - CONSOLIDATED STATEMENT OF FINANCIAL CONDITION
+      - STATEMENT OF NET POSITION
+      - CONSOLIDATED STATEMENT OF NET POSITION
+      - FINANCIAL POSITION
+      - FINANCIAL CONDITION
+      - NET POSITION
+    operations:
+      - CONSOLIDATED STATEMENT OF OPERATIONS
+      - COMBINED STATEMENT OF OPERATIONS
+      - STATEMENT OF OPERATIONS
+      - CONSOLIDATED STATEMENT OF REVENUE AND EXPENSE
+      - STATEMENT OF REVENUE AND EXPENSE
+      - OPERATIONS
+      - SUMMARY OF REVENUES AND EXPENSES
+      - SUMMARY OF REVENUE AND EXPENSE
+    changes_net_assets:
+      - CONSOLIDATED STATEMENT OF CHANGES IN NET DEBT
+      - CONSOLIDATED STATEMENT OF CHANGES IN NET ASSETS
+      - COMBINED STATEMENT OF CHANGES IN NET ASSETS
+      - STATEMENT OF CHANGES IN NET DEBT
+      - CHANGES IN NET DEBT
+      - CHANGES IN NET ASSETS
+    remeasurement_gains_losses:
+      - CONSOLIDATED STATEMENT OF REMEASUREMENT GAINS AND LOSSES
+      - STATEMENT OF REMEASUREMENT GAINS AND LOSSES
+      - REMEASUREMENT GAINS AND LOSSES
+      - REMEASUREMENT GAINS
+    cash_flows:
+      - CONSOLIDATED STATEMENT OF CASH FLOWS
+      - COMBINED STATEMENT OF CASH FLOWS
+      - STATEMENT OF CASH FLOWS
+      - CASH FLOWS
+      - CONSOLIDATED CASH FLOWS
+
+  # Canonical taxonomy for standardizing line item text matching
+  line_item_taxonomy:
+    financial_position:
+      assets:
+        - canonical: "Cash and cash equivalents"
+          aliases:
+            - "Cash"
+            - "Cash position"
+            - "Cash & cash equivalents"
+            - "Cash and cash equivalents"
+            - "Cash position, end of year"
+            - "Cash position, beginning of year"
+        - canonical: "Accounts receivable"
+          aliases:
+            - "Accounts receivable"
+            - "Accounts receivable [note 3]"
+            - "Receivables"
+        - canonical: "Investments"
+          aliases:
+            - "Current investments"
+            - "Current investments [note 4(a)]"
+            - "Investments [note 4(a)]"
+            - "Investments"
+            - "Long-term investments"
+        - canonical: "Capital assets"
+          aliases:
+            - "Capital assets"
+            - "Capital assets [note 5]"
+            - "Property, plant and equipment"
+      liabilities:
+        - canonical: "Accounts payable"
+          aliases:
+            - "Accounts payable and accrued liabilities"
+            - "Accounts payable and accrued liabilities [note 6]"
+            - "Accounts payable"
+            - "Accounts payable [note 8]"
+            - "Trade payables"
+        - canonical: "Long-term debt"
+          aliases:
+            - "Long-term debt"
+            - "Long-term debt [note 9]"
+            - "Long term debt"
+            - "Current portion long-term debt"
+            - "Current portion long-term debt [note 9]"
+    operations:
+      revenues:
+        - canonical: "Government grants"
+          aliases:
+            - "Government grants"
+            - "Govt grants"
+            - "Government grants for general operations"
+            - "Restricted government grants and other grants and contracts"
+        - canonical: "Student fees"
+          aliases:
+            - "Student fees"
+            - "Tuition fees"
+        - canonical: "Sales and services"
+          aliases:
+            - "Sales and services"
+            - "Cost of sales and services"
+        - canonical: "Investment income"
+          aliases:
+            - "Investment income"
+            - "Investment returns"
+            - "Investment returns [note 4(b)]"
+        - canonical: "Donations"
+          aliases:
+            - "Donations"
+            - "Gifts and donations"
+      expenses:
+        - canonical: "Salaries and benefits"
+          aliases:
+            - "Salaries and benefits"
+            - "Salaries & benefits"
+            - "Recoverable salaries and benefits"
+        - canonical: "Operating costs"
+          aliases:
+            - "Operating costs"
+            - "Operating expenses"
+        - canonical: "Amortization of capital assets"
+          aliases:
+            - "Amortization of capital assets"
+            - "Amortization"
+            - "Depreciation"
+
+  # Mapping aliases for standardizing statement columns
+  headings:
+    line_item:
+      - Line Item
+      - Account
+      - Particulars
+      - Description
+      - Statement Item
+      - Details
+    note_reference:
+      - Note
+      - Notes
+      - Ref
+      - Note Reference
+      - Reference
+    current_value:
+      - Current Year
+      - Current Period
+      - Value
+      - Amount
+    comparative_value:
+      - Prior Year
+      - Prior Period
+      - Comparative
+      - $’000

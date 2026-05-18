@@ -98,6 +98,80 @@ tolerances:
   description_threshold: 80        # Descriptions must be 80% similar
 ```
 
+## Core Module Architecture
+
+The system consists of specialized modules in the `src/` directory:
+
+### **src/extractor.py**
+Multi-format file extraction engine. Supports:
+- Excel files (.xlsx, .xls) with auto-header detection
+- CSV files with delimiter auto-detection
+- PDF files with grid table and borderless text parsing
+- Word documents (.docx) with table extraction
+
+Intelligently classifies extracted pages by statement type (Financial Position, Operations, Changes in Net Assets, Cash Flows) and applies fuzzy matching to map source columns to master schema.
+
+### **src/cleaner.py**
+Data cleaning and standardization module. Handles:
+- Whitespace trimming and normalization
+- Empty row/column removal
+- Data type conversion
+- Duplicate detection and removal
+- Invalid data handling
+
+### **src/normalizer.py**
+Schema normalization and transformation. Converts:
+- Raw extracted data to canonical transaction format
+- Multi-row statement headers to flat schema
+- Various date and amount formats to standardized forms
+- Statement summaries to transaction lists
+
+Implements `CanonicalTransaction` and `CanonicalSummary` models for consistent data representation.
+
+### **src/reconciler.py**
+Master-driven sequential reconciliation engine. Features:
+- Three-tier matching strategy (Exact, Minor Variance, Timing/Value Variance)
+- Period-based transaction grouping
+- Scale normalization for cross-unit matching
+- Outstanding item tracking
+- Cleared/unmatched status assignment
+
+### **src/reporter.py**
+Excel report generation with full audit trail. Produces:
+- Reconciliation summary with cleared/outstanding counts
+- Detailed transaction-level report with match status
+- Raw value audit columns for compliance
+- Color-coded status indicators
+
+### **src/models.py**
+Data model definitions. Provides:
+- `CanonicalTransaction` - Standard transaction representation
+- `CanonicalSummary` - Statement summary representation
+- Type hints and validation for all data structures
+
+### **src/heading_matcher.py**
+Fuzzy column heading matching. Implements:
+- Configurable similarity thresholds (default 85%)
+- Multi-language support
+- Custom alias mapping via YAML configuration
+- Bidirectional matching (source ↔ master)
+
+### **src/schema_mapper.py**
+Schema mapping and transformation. Handles:
+- Dynamic schema inference from master ledger
+- Column mapping between source and master
+- Type coercion and validation
+- Multi-column aggregation
+
+### **src/amount_parser.py**
+Financial value parsing and normalization. Extracts:
+- Various currency and decimal formats
+- Parenthesized negative values
+- Multiple currency symbols
+- Scientific notation and large numbers
+- Comma and period variants across locales
+
+
 These settings control what gets marked as "Cleared" vs "Outstanding".
 
 ## Output Report
